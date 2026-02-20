@@ -48,101 +48,158 @@
             "You’re a walking high-five.",
             "I bet you give the best hugs.",
             "You’re like a slow-motion walk away from an explosion.",
-            "Your laugh should be used as a ringtone.",
-            "You’re the sunshine in a world of cloudy days.",
-            "You’re more refreshing than a cold lemonade in July.",
-            "If everyone was like you, the world wouldn't need a delete button.",
-            "You’re the real deal.",
-            "You’re the person who makes the group chat actually fun.",
-            "You’re better than a long weekend.",
-            "You’re the 'skip ad' button of life.",
-            "You are literally the best thing since sliced bread.",
-            "Your outfit today is 10/10.",
-            "You’re like a really good song that never gets old.",
-            "You have the 'it' factor, whatever it is.",
-            "I bet you win at every board game.",
-            "You’re a ray of light.",
-            "You’re the spark this world needs.",
-            "You’re a 24-karat human being.",
-            "You’re more precious than a flawless diamond.",
-            "You’re the definition of 'effortlessly cool.'",
-            "You have the best 'serious face' and the best 'happy face.'",
-            "You’re a breath of fresh air.",
-            "You’re the 'legend' people speak of.",
-            "You’re more reliable than a Swiss watch.",
-            "You’re the cherry on top.",
-            "You make ordinary moments feel extraordinary.",
-            "You’re a wizard of positivity.",
-            "Your heart must be huge.",
-            "You’re the total package.",
-            "You’re a dream come true.",
-            "You’re the light at the end of the tunnel.",
-            "You’re the secret ingredient.",
-            "You’re a master of your craft.",
-            "You’re a beacon of hope.",
-            "You’re a true original.",
-            "You’re the masterpiece.",
-            "You’re the highlight of my day.",
-            "You’re a gift to everyone you meet.",
-            "You’re the real MVP.",
-            "You’re a rockstar.",
-            "You’re a champion of the people.",
-            "You’re the person everyone wants to be when they grow up.",
-            "You’re the trendsetter.",
-            "You’re a genius in your own way.",
-            "You’re a fountain of wisdom.",
-            "You’re the calm in the storm.",
-            "You’re a force of nature.",
-            "You’re a beacon of kindness.",
-            "You’re a soul of gold.",
-            "You’re a light in the dark.",
-            "You’re a joy to be around.",
-            "You’re a treasure.",
-            "You’re a star in the making.",
-            "You are, quite simply, amazing."
+            "Your laugh should be used as a ringtone."
         ];
 
-        const emojis = ["🌈", "🍭", "🦄", "🍕", "🎸", "🚀", "💎", "🧁", "🦁", "🎨"];
-        
-        const display = document.getElementById('compliment-text');
-        const btn = document.getElementById('new-compliment-btn');
-        const emojiHeader = document.getElementById('header-emoji');
-        let lastIndex = -1;
+        const jokes = [
+            { q: "Why don't scientists trust atoms?", a: "Because they make up everything!" },
+            { q: "What do you call a fake noodle?", a: "An Impasta." },
+            { q: "Why did the scarecrow win an award?", a: "Because he was outstanding in his field!" },
+            { q: "How does a penguin build its house?", a: "Igloos it together!" },
+            { q: "What did the ocean say to the beach?", a: "Nothing, it just waved." },
+            { q: "Why did the bicycle fall over?", a: "Because it was two-tired!" },
+            { q: "What do you call cheese that isn't yours?", a: "Nacho cheese." },
+            { q: "Why can't Elsa have a balloon?", a: "Because she will Let It Go." },
+            { q: "What do you call a bear with no teeth?", a: "A gummy bear!" },
+            { q: "Why did the golfer bring two pairs of pants?", a: "In case he got a hole in one." },
+            { q: "What do you call a snowman with a six pack?", a: "An abdominal snowman." },
+            { q: "Why was the math book sad?", a: "Because it had too many problems." },
+            { q: "How do you organize a space party?", a: "You planet." },
+            { q: "Why did the tomato blush?", a: "Because it saw the salad dressing." },
+            { q: "What do you call a lazy kangaroo?", a: "A pouch potato." },
+            { q: "Why don't skeletons fight each other?", a: "They don't have the guts." },
+            { q: "What’s orange and sounds like a parrot?", a: "A carrot." },
+            { q: "Why did the cookie go to the doctor?", a: "Because he was feeling crumbly." },
+            { q: "What do you call an alligator in a vest?", a: "An investigator." },
+            { q: "Why did the invisible man turn down the job offer?", a: "He couldn't see himself doing it." },
+            { q: "What kind of shoes do ninjas wear?", a: "Sneakers." },
+            { q: "Why did the student eat his homework?", a: "Because the teacher told him it was a piece of cake." },
+            { q: "What do you call a pile of cats?", a: "A meow-ntain." },
+            { q: "Why did the orange stop?", a: "It ran out of juice." },
+            { q: "What do you call a fly without wings?", a: "A walk." },
+            { q: "How do you stop a bull from charging?", a: "Take away its credit card." },
+            { q: "Why are elevators so funny?", a: "They have their ups and downs." },
+            { q: "What do you call a belt with a clock on it?", a: "A waist of time." },
+            { q: "What is a tree's favorite drink?", a: "Root beer." },
+            { q: "Why did the man put his money in the freezer?", a: "He wanted cold hard cash." },
+            { q: "What do you call a sleeping dinosaur?", a: "A dino-snore." },
+            { q: "Why did the stadium get hot after the game?", a: "Because all the fans left." },
+            { q: "What has four wheels and flies?", a: "A garbage truck." },
+            { q: "Why was 6 afraid of 7?", a: "Because 7, 8, 9!" },
+            { q: "What do you call a cold dog?", a: "A chili dog." },
+            { q: "Why do seagulls fly over the ocean?", a: "Because if they flew over the bay, they’d be bagels." },
+            { q: "What do you call a factory that makes okay products?", a: "A satisfactory." },
+            { q: "How does the moon cut his hair?", a: "Eclipse it." },
+            { q: "What do you call a ghost's true love?", a: "A ghoul-friend." },
+            { q: "Why was the belt arrested?", a: "For holding up a pair of pants." },
+            { q: "What did the zero say to the eight?", a: "Nice belt!" },
+            { q: "How do you make a tissue dance?", a: "You put a little boogey in it." },
+            { q: "What do you call a pig that knows karate?", a: "A pork chop." },
+            { q: "Why can't you give Elsa a balloon?", a: "She'll let it go!" },
+            { q: "What's a pirate's favorite letter?", a: "You think it's R, but it be the C!" },
+            { q: "Why don't mountains get cold in the winter?", a: "They wear snowcaps." },
+            { q: "What do you call a sleeping bull?", a: "A bulldozer." },
+            { q: "How do you catch a squirrel?", a: "Climb a tree and act like a nut." },
+            { q: "Why did the computer go to the doctor?", a: "It had a virus!" },
+            { q: "What do you call a group of unorganized cats?", a: "A cat-astrophe." }
+        ];
 
-        function updateCompliment() {
-            // Fade out
-            display.classList.add('fade-out');
+        const symbols = ["🌈", "🍭", "🦄", "🍕", "🎸", "🚀", "💎", "🧁", "🦁", "🎨", "🍀", "☀️", "🌙", "🧿", "🎈", "🍒", "🥨", "🧩", "🍩", "🌮"];
+        const colors = ["#FF6B6B", "#FFD166", "#4ECDC4", "#9B59B6", "#3498DB", "#E67E22", "#2ECC71", "#F1C40F"];
+
+        const mainText = document.getElementById('main-text');
+        const subText = document.getElementById('sub-text');
+        const btnComp = document.getElementById('btn-compliment');
+        const btnJoke = document.getElementById('btn-joke');
+        const symbolTR = document.getElementById('symbol-tr');
+        const symbolBL = document.getElementById('symbol-bl');
+
+        let isAnimating = false;
+
+        function getRandomElement(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        function getContrastColor(hex) {
+            const r = parseInt(hex.slice(1, 3), 16);
+            const g = parseInt(hex.slice(3, 5), 16);
+            const b = parseInt(hex.slice(5, 7), 16);
+            const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+            return brightness > 125 ? '#212529' : 'white';
+        }
+
+        function updateCardStyle() {
+            // Pick two different symbols (usually)
+            const symTR = getRandomElement(symbols);
+            const symBL = getRandomElement(symbols);
             
+            // Pick two colors
+            const colorTR = getRandomElement(colors);
+            const colorBL = getRandomElement(colors);
+            
+            symbolTR.innerText = symTR;
+            symbolBL.innerText = symBL;
+            
+            symbolTR.style.backgroundColor = colorTR;
+            symbolBL.style.backgroundColor = colorBL;
+            
+            symbolTR.style.color = getContrastColor(colorTR);
+            symbolBL.style.color = getContrastColor(colorBL);
+        }
+
+        function showCompliment() {
+            if (isAnimating) return;
+            isAnimating = true;
+
+            mainText.classList.add('fade-out');
+            subText.classList.remove('visible');
+
             setTimeout(() => {
-                let index;
-                do {
-                    index = Math.floor(Math.random() * compliments.length);
-                } while (index === lastIndex);
+                const comp = compliments[Math.floor(Math.random() * compliments.length)];
+                mainText.innerText = comp;
+                subText.innerText = "";
                 
-                lastIndex = index;
-                display.innerText = compliments[index];
+                mainText.classList.remove('fade-out');
+                updateCardStyle();
                 
-                // Update Emoji
-                const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
-                emojiHeader.innerText = randomEmoji;
-
-                // Fade in
-                display.classList.remove('fade-out');
-                display.classList.add('fade-in');
-
-                // Celebrate!
                 confetti({
-                    particleCount: 100,
-                    spread: 70,
-                    origin: { y: 0.6 },
-                    colors: ['#FF6B6B', '#FFD166', '#4ECDC4']
+                    particleCount: 150,
+                    spread: 100,
+                    origin: { y: 0.8 },
+                    colors: ['#FF6B6B', '#4ECDC4', '#FFD166']
                 });
+                isAnimating = false;
             }, 300);
         }
 
-        btn.addEventListener('click', updateCompliment);
+        function showJoke() {
+            if (isAnimating) return;
+            isAnimating = true;
 
-        // First load
+            mainText.classList.add('fade-out');
+            subText.classList.remove('visible');
+
+            setTimeout(() => {
+                const joke = jokes[Math.floor(Math.random() * jokes.length)];
+                mainText.innerText = joke.q;
+                subText.innerText = joke.a;
+                
+                mainText.classList.remove('fade-out');
+                updateCardStyle();
+
+                // Punchline delay
+                setTimeout(() => {
+                    subText.classList.add('visible');
+                    isAnimating = false;
+                }, 1000);
+
+            }, 300);
+        }
+
+        btnComp.addEventListener('click', showCompliment);
+        btnJoke.addEventListener('click', showJoke);
+
+        // Initial state
         window.addEventListener('load', () => {
-            updateCompliment();
+            updateCardStyle();
         });
